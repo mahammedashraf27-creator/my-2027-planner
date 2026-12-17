@@ -1,0 +1,2162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>My 2027 Planner</title>
+  <!-- iPhone & macOS Native Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="2027 Plan">
+  <meta name="theme-color" id="meta-theme-color" content="#f3f5fa">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232f4bd8'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='84' font-weight='800' letter-spacing='-4' fill='%23ffffff'%3E27%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232f4bd8'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='84' font-weight='800' letter-spacing='-4' fill='%23ffffff'%3E27%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5fa;
+      --bg-elev: #ffffff;
+      --bg-sub: #e9edf7;
+      --ink: #161d36;
+      --mute: #5c6582;
+      --line: #dce2f0;
+      --a: #2f4bd8;
+      --a-soft: rgba(47, 75, 216, 0.12);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --r: 14px;
+      --r-sm: 9px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --font-head: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color-scheme: light;
+    }
+    :root[data-m="dark"] {
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+    body {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+    }
+    h1, h2, h3 { font-family: var(--font-head); margin: 0; letter-spacing: -0.02em; }
+    a { color: var(--a); }
+
+    /* Topbar & Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .date-title {
+      font-size: clamp(22px, 4.2vw, 34px);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: var(--mute);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .nav-tab:hover { color: var(--ink); background: var(--a-soft); }
+    .nav-tab.on {
+      color: var(--ink);
+      border-bottom-color: var(--a);
+      font-weight: 700;
+    }
+
+    /* Main Shell & Grids */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      align-items: start;
+    }
+    .grid-2 {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .grid-4 {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+    .masonry {
+      columns: 320px;
+      column-gap: 14px;
+    }
+    .masonry > .card {
+      break-inside: avoid;
+      margin-bottom: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card.highlight {
+      border-color: var(--a);
+      box-shadow: 0 0 0 3px var(--a-soft), var(--shadow);
+    }
+    .card h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Controls */
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 7px 11px;
+      transition: border-color .15s, background .15s, transform .08s;
+    }
+    input[type="text"], input[type="password"], input[type="date"], input[type="number"], textarea {
+      background: var(--bg);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--a);
+      box-shadow: 0 0 0 3px var(--a-soft);
+    }
+    textarea { width: 100%; min-height: 92px; resize: vertical; }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    button:active { transform: scale(0.98); }
+    button.primary, button.on {
+      background: var(--a);
+      color: #fff;
+      border-color: var(--a);
+    }
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--mute);
+    }
+    button.ghost:hover { background: var(--bg-sub); color: var(--ink); }
+    button.danger-btn {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 35%, var(--line));
+    }
+    button.danger-btn:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+    button.sm { padding: 4px 8px; font-size: 12px; }
+    button.check-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 50%;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    button.icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      flex-shrink: 0;
+      color: var(--mute);
+      background: transparent;
+      border-color: transparent;
+    }
+    button.icon-btn:hover { background: var(--bg-sub); color: var(--ink); }
+
+    /* Layout Utilities */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 7px 0;
+    }
+    .between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grow { flex: 1; min-width: 110px; overflow-wrap: anywhere; }
+    .done { text-decoration: line-through; color: var(--mute); }
+    .xs { font-size: 12px; color: var(--mute); }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-sub);
+      color: var(--ink);
+    }
+    .pill.accent { background: var(--a-soft); color: var(--a); }
+    .pill.ok { background: rgba(16, 185, 129, 0.14); color: var(--ok); }
+    .pill.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+
+    /* Priority Dots */
+    .pdot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .pdot.p0 { background: var(--line); }
+    .pdot.p1 { background: var(--warn); }
+    .pdot.p2 { background: var(--danger); }
+
+    /* Progress Bar */
+    .bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: var(--a);
+      border-radius: 999px;
+      transition: width .3s ease;
+    }
+
+    /* Circular Score Ring */
+    .ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: conic-gradient(var(--a) calc(var(--p) * 1%), var(--bg-sub) 0);
+      transition: background .3s;
+    }
+    .ring b {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--bg-elev);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-head);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    /* Interactive 2027 Timeline */
+    .timeline-wrap {
+      position: relative;
+      padding: 10px 0 4px;
+      overflow-x: auto;
+    }
+    .timeline-track {
+      position: relative;
+      min-width: 560px;
+      padding-top: 22px;
+    }
+    .timeline-months {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mute);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .timeline-bar-row {
+      position: relative;
+      height: 30px;
+      margin-bottom: 6px;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+    .timeline-seg {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 6px;
+      background: var(--a-soft);
+      border: 1px solid color-mix(in srgb, var(--a) 45%, transparent);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .timeline-seg.active {
+      background: var(--a);
+      color: #fff;
+    }
+    .timeline-today {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--danger);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .timeline-today::before {
+      content: 'Today';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--danger);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Pomodoro Timer */
+    .pomo-time {
+      font-family: var(--font-head);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    /* Segmented Tabs */
+    .seg {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+    .seg button.on {
+      background: var(--bg-elev);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Habit Matrix */
+    .matrix-wrap { overflow-x: auto; }
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    .matrix th, .matrix td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      font-size: 13px;
+    }
+    .matrix th:first-child, .matrix td:first-child { text-align: left; }
+
+    /* Year Heatmap */
+    .year-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 13px);
+      grid-auto-columns: 13px;
+      gap: 3px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+    }
+    .year-cell {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: var(--bg-sub);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .year-cell.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    /* Notes Workspace */
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 14px;
+    }
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .note-item {
+      text-align: left;
+      padding: 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: block;
+      width: 100%;
+    }
+    .note-item.on {
+      background: var(--a-soft);
+      border-color: var(--a);
+      color: var(--ink);
+    }
+    @media (max-width: 720px) {
+      .notes-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Sync Pill & Banner */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mute);
+    }
+    .sync-dot.ok { background: var(--ok); }
+    .sync-dot.syncing { background: var(--a); animation: pulseDot 1s infinite ease-in-out; }
+    .sync-dot.warn { background: var(--warn); }
+    .sync-dot.err { background: var(--danger); }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .sync-banner {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .sync-banner.ok { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .sync-banner.err { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.08); }
+
+    /* Theme Swatches */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12.5px;
+      justify-content: flex-start;
+    }
+    .swatch.on { border-color: var(--a); background: var(--a-soft); color: var(--ink); }
+    .swatch-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2.5px solid;
+    }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 14, 28, 0.55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .toast {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--ink);
+      color: var(--bg-elev);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      button, input, select { min-height: 38px; }
+      button.check-btn { min-height: 28px; width: 28px; height: 28px; }
+      button.icon-btn { min-height: 32px; width: 32px; height: 32px; }
+      button.sm { min-height: 30px; }
+      .nav-tab { padding: 8px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS, THEMES & SEED DATA (100% pl27 COMPATIBLE)
+       ========================================================================== */
+    const $ = s => document.querySelector(s);
+    const DN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const DNL = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MN = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const AREAS = ['Body', 'Mind', 'Work', 'Money', 'Love', 'Family', 'Fun', 'Growth'];
+    const CARDS = {
+      top: 'Today’s plan',
+      list: 'To-do list',
+      dump: 'Clear your head',
+      habits: 'Habits',
+      quit: 'Streaks',
+      track: 'Water, sleep and reading',
+      check: 'Check-in',
+      line: 'One line a day'
+    };
+
+    const THEMES = [
+      { id: 'cobalt-light', name: 'Cobalt', m: 'light', a: '#2f4bd8', bg: '#f3f5fa', elev: '#ffffff', sub: '#e7ecf7', ink: '#161d36', mute: '#5c6582', line: '#dce2f0' },
+      { id: 'emerald-light', name: 'Emerald', m: 'light', a: '#0b7a5c', bg: '#f2f7f5', elev: '#ffffff', sub: '#e4f0ec', ink: '#122620', mute: '#526b63', line: '#d5e5df' },
+      { id: 'rose-light', name: 'Rose', m: 'light', a: '#b32d6b', bg: '#faf4f7', elev: '#ffffff', sub: '#f3e4ec', ink: '#2b1521', mute: '#735464', line: '#ebd8e2' },
+      { id: 'violet-light', name: 'Violet', m: 'light', a: '#7443c9', bg: '#f6f4fb', elev: '#ffffff', sub: '#ebe5f7', ink: '#1f1636', mute: '#645980', line: '#e0d8f0' },
+      { id: 'cobalt-dark', name: 'Midnight', m: 'dark', a: '#5b78f6', bg: '#0f1426', elev: '#18203a', sub: '#222c4d', ink: '#eef1fb', mute: '#9aa4c4', line: '#2c375e' },
+      { id: 'emerald-dark', name: 'Forest', m: 'dark', a: '#1fb58a', bg: '#0d1917', elev: '#142622', sub: '#1d3630', ink: '#ebf7f3', mute: '#8fb0a5', line: '#26443d' },
+      { id: 'rose-dark', name: 'Plum', m: 'dark', a: '#e05393', bg: '#1a1017', elev: '#271722', sub: '#362130', ink: '#faf0f5', mute: '#b896a8', line: '#472c3f' },
+      { id: 'violet-dark', name: 'Obsidian', m: 'dark', a: '#9a6ef0', bg: '#131021', elev: '#1d1833', sub: '#292247', ink: '#f2effc', mute: '#a59cc4', line: '#372e5c' }
+    ];
+
+    const PHASES = [
+      ['January', 'Communication skills', '2027-01-01', '2027-01-24', [
+        'Record a 2-minute talk as a starting point',
+        'Practise listening: sum up what someone said before replying',
+        'Learn a simple structure: point, reason, example',
+        'Give a short talk to family or friends',
+        'Record the same talk again and compare'
+      ]],
+      ['25 Jan to mid-Feb', 'Board revision', '2027-01-25', '2027-02-14', [
+        'List every subject and chapter',
+        'Mark the weak chapters and start with them',
+        'Finish a first full revision',
+        'Solve past papers against the clock'
+      ]],
+      ['Mid-Feb to mid-March', 'Board exams', '2027-02-15', '2027-03-15', [
+        'Add each paper date from the official timetable',
+        'Revise from short notes before each paper',
+        'Sleep properly the night before each paper'
+      ]],
+      ['16 March to 5 June', 'SAT, from zero', '2027-03-16', '2027-06-05', [
+        'Learn the test format',
+        'Take a full practice test in Bluebook for a baseline',
+        'March and April: build Math and Reading and Writing basics',
+        'Keep a mistake log',
+        'May: one timed practice test each week',
+        'Register for the June SAT',
+        'Final week: review the mistake log'
+      ]],
+      ['April to September', 'Build a good physique', '2027-04-01', '2027-09-30', [
+        'Learn correct form with a coach or trusted guide',
+        'Months 1 and 2: train 5 days, rotating muscle groups',
+        'Months 3 and 4: add weight or reps gradually',
+        'Months 5 and 6: keep progressing, with rest days',
+        'Compare strength with your first week'
+      ]]
+    ];
+
+    const SUB = [
+      ['Economics', 10, 3],
+      ['Commerce', 10, 2],
+      ['Accountancy', 10, 0],
+      ['Maths', 14, 0]
+    ];
+
+    const SLOTS = [
+      ['10:00–12:00', 'Maths', 0],
+      ['13:00–14:00', 'Economics', 3],
+      ['15:00–16:00', 'Commerce', 2],
+      ['17:00–18:00', 'Accountancy', 0]
+    ];
+
+    const DEL = { delev: 'ev', dellist: 'list', delhab: 'habits', delquit: 'quit', delgoal: 'goals' };
+
+    /* ==========================================================================
+       2. DATE & HELPER UTILITIES
+       ========================================================================== */
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const now = () => new Date();
+    const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12, 0, 0); };
+    const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const until = k => Math.ceil((new Date(k + 'T00:00') - new Date(now().setHours(0, 0, 0, 0))) / 864e5);
+
+    /* ==========================================================================
+       3. STATE & SEEDING (pl27)
+       ========================================================================== */
+    let S = {
+      name: '', word: '', a: '#2f4bd8', m: 'light', r: 14, themeId: 'cobalt-light',
+      water: 8, move: 30, pages: 20, off: [], ev: [], list: [],
+      habits: [
+        { n: 'Move for 30 minutes', d: [0, 1, 2, 3, 4, 5, 6] },
+        { n: 'Read before bed', d: [0, 1, 2, 3, 4, 5, 6] }
+      ],
+      goals: [], quit: [], wheel: [5, 5, 5, 5, 5, 5, 5, 5],
+      days: {}, notes: '', notesList: [], activeNoteId: null,
+      milestones: [
+        { n: 'Board exams begin (about)', d: '2027-02-15' },
+        { n: 'SAT registration reminder', d: '2027-05-20' },
+        { n: 'SAT test day', d: '2027-06-05' }
+      ],
+      trash: [], _updatedAt: 0
+    };
+
+    try {
+      const raw = localStorage.getItem('pl27');
+      if (raw) Object.assign(S, JSON.parse(raw));
+    } catch (e) {}
+
+    // UI State
+    let tab = 'My plan';
+    let todayKey = key(now());
+    let wk = 0;
+    let sylView = 'today'; // today | schedule | subject
+    let goalFilter = 'all'; // all | phases | syllabus | custom
+    let yearSel = '2027-01-01';
+    let noteQuery = '';
+    let confirmResetQuit = null;
+
+    // Pomodoro State
+    let pomo = { total: 25 * 60, left: 25 * 60, running: false, label: 'Focus session', timer: null };
+
+    /* ==========================================================================
+       4. GITHUB GIST CLOUD SYNC ENGINE (pl27_sync — TOKEN NEVER UPLOADED)
+       ========================================================================== */
+    let SYNC = { token: '', gistId: '', lastSync: '', lastError: '' };
+    try {
+      const rawSync = localStorage.getItem('pl27_sync');
+      if (rawSync) Object.assign(SYNC, JSON.parse(rawSync));
+    } catch (e) {}
+
+    const saveSync = () => {
+      try { localStorage.setItem('pl27_sync', JSON.stringify(SYNC)); } catch (e) {}
+    };
+
+    let syncState = SYNC.token && SYNC.gistId ? 'idle' : 'unconfigured';
+    let pushTimer = null;
+    let pendingRemoteRender = false;
+
+    const isUserTyping = () => {
+      const el = document.activeElement;
+      return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && !el.readOnly;
+    };
+
+    const save = (fromRemote = false) => {
+      if (!fromRemote) S._updatedAt = Date.now();
+      try { localStorage.setItem('pl27', JSON.stringify(S)); } catch (e) {}
+      if (!fromRemote && SYNC.token && SYNC.gistId) {
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => pushGist(true), 1200);
+      }
+    };
+
+    function seedAndMigrate(fromRemote = false) {
+      PHASES.forEach(p => {
+        if (!S.goals.some(g => g.n === p[1])) S.goals.push({ n: p[1], s: p[4].map(t => ({ t, done: false })) });
+      });
+      SUB.forEach(([n, t, d]) => {
+        if (!S.goals.some(g => g.n === n + ' chapters')) {
+          S.goals.push({ n: n + ' chapters', s: Array.from({ length: t }, (_, i) => ({ t: 'Chapter ' + (i + 1), done: i < d })) });
+        }
+      });
+      [['Sanskrit', 2], ['English', 4]].forEach(([n, t]) => {
+        if (!S.goals.some(g => g.n === n + ' chapters')) {
+          S.goals.push({ n: n + ' chapters', s: Array.from({ length: t }, (_, i) => ({ t: 'Day ' + (i + 1), done: false })) });
+        }
+      });
+      [
+        ['Move for 30 minutes', [0, 1, 2, 3, 4, 5, 6]],
+        ['Read before bed', [0, 1, 2, 3, 4, 5, 6]],
+        ['Speak or present for 10 minutes', [0, 1, 2, 3, 4, 5, 6], '2027-01-01', '2027-01-24'],
+        ['Board revision block', [1, 2, 3, 4, 6], '2027-01-25', '2027-02-14'],
+        ['SAT study session', [1, 2, 3, 4, 6], '2027-03-16', '2027-06-05'],
+        ['Strength training', [1, 2, 3, 5, 6], '2027-04-01', '2027-09-30'],
+        ['Finish today’s study blocks', [1, 2, 3, 4, 6], '2026-12-19', '2027-01-12']
+      ].forEach(([n, d, from, to]) => {
+        if (!S.habits.some(h => h.n === n)) S.habits.push(from ? { n, d, from, to } : { n, d });
+      });
+      [
+        ['Reminder: register for the SAT (closes tomorrow)', '2027-05-20'],
+        ['SAT registration deadline', '2027-05-21'],
+        ['SAT test day', '2027-06-05']
+      ].forEach(([t, date]) => {
+        if (!S.ev.some(e => e.t === t)) S.ev.push({ t, date, time: '', every: null });
+      });
+      if (!S.quit.length && !S.f1) {
+        S.f1 = 1;
+        S.quit.push({ n: 'Focus days', s: '2026-12-17' });
+      }
+      if (!Array.isArray(S.milestones) || !S.milestones.length) {
+        S.milestones = [
+          { n: 'Board exams begin (about)', d: '2027-02-15' },
+          { n: 'SAT registration reminder', d: '2027-05-20' },
+          { n: 'SAT test day', d: '2027-06-05' }
+        ];
+      }
+      if (!Array.isArray(S.notesList) || !S.notesList.length) {
+        S.notesList = [{
+          id: 'note-1',
+          title: 'General Notes',
+          body: S.notes || '',
+          updated: new Date().toISOString()
+        }];
+      }
+      if (!S.activeNoteId || !S.notesList.some(n => n.id === S.activeNoteId)) {
+        S.activeNoteId = S.notesList[0].id;
+      }
+      save(fromRemote);
+    }
+    seedAndMigrate(true);
+
+    function renderSyncPill() {
+      if (!SYNC.token || !SYNC.gistId) {
+        return `<button id="sync-pill-btn" class="sync-pill" data-a="sync-pill" title="Set up iPhone ↔ MacBook sync">☁️ Setup Sync</button>`;
+      }
+      if (!navigator.onLine) {
+        return `<button id="sync-pill-btn" class="sync-pill" data-a="sync-pill" title="Offline — saved locally"><span class="sync-dot warn"></span>Offline</button>`;
+      }
+      if (syncState === 'syncing') {
+        return `<button id="sync-pill-btn" class="sync-pill" data-a="sync-pill" title="Syncing with GitHub…"><span class="sync-dot syncing"></span>Syncing…</button>`;
+      }
+      if (syncState === 'error' || SYNC.lastError) {
+        return `<button id="sync-pill-btn" class="sync-pill" data-a="sync-pill" title="${esc(SYNC.lastError || 'Sync issue')}"><span class="sync-dot err"></span>Sync issue</button>`;
+      }
+      return `<button id="sync-pill-btn" class="sync-pill" data-a="sync-pill" title="Synced with GitHub Gist. Click to sync now."><span class="sync-dot ok"></span>Synced</button>`;
+    }
+
+    function updateSyncPillDOM() {
+      const el = $('#sync-pill-btn');
+      if (el) el.outerHTML = renderSyncPill();
+    }
+
+    async function ghFetch(url, opts = {}) {
+      const res = await fetch(url, {
+        cache: 'no-store',
+        ...opts,
+        headers: {
+          'Authorization': 'Bearer ' + SYNC.token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(opts.headers || {})
+        }
+      });
+      if (!res.ok) {
+        let msg = `GitHub error (${res.status})`;
+        if (res.status === 401) msg = 'Invalid token. Check your GitHub Personal Access Token.';
+        else if (res.status === 403) msg = 'Token missing "gist" permission or rate-limited.';
+        else if (res.status === 404) msg = 'Gist ID not found. Check the ID or leave blank to create a new one.';
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    async function pushGist(silent = false) {
+      if (!SYNC.token || !SYNC.gistId) return;
+      if (!navigator.onLine) { syncState = 'offline'; updateSyncPillDOM(); return; }
+      syncState = 'syncing';
+      SYNC.lastError = '';
+      updateSyncPillDOM();
+      try {
+        await ghFetch(`https://api.github.com/gists/${SYNC.gistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: { 'my-2027-planner-data.json': { content: JSON.stringify(S, null, 2) } }
+          })
+        });
+        SYNC.lastSync = new Date().toISOString();
+        SYNC.lastError = '';
+        syncState = 'synced';
+        saveSync();
+        updateSyncPillDOM();
+        if (!silent) { showToast('Pushed to GitHub Cloud'); if (tab === 'Me') render(); }
+      } catch (err) {
+        SYNC.lastError = err.message;
+        syncState = 'error';
+        saveSync();
+        updateSyncPillDOM();
+        if (!silent) { showToast(err.message); if (tab === 'Me') render(); }
+      }
+    }
+
+    async function pullGist(forceOverwrite = false, silent = false) {
+      if (!SYNC.token || !SYNC.gistId) return;
+      if (!navigator.onLine) { syncState = 'offline'; updateSyncPillDOM(); return; }
+      syncState = 'syncing';
+      SYNC.lastError = '';
+      updateSyncPillDOM();
+      try {
+        const data = await ghFetch(`https://api.github.com/gists/${SYNC.gistId}`);
+        const file = data.files?.['my-2027-planner-data.json'] || data.files?.['pl27-data.json'] || Object.values(data.files || {})[0];
+        if (file && file.content) {
+          const remote = JSON.parse(file.content);
+          const remoteTime = remote._updatedAt || 0;
+          const localTime = S._updatedAt || 0;
+          if (forceOverwrite || remoteTime > localTime || (!SYNC.lastSync && remoteTime > 0)) {
+            Object.assign(S, remote);
+            seedAndMigrate(true);
+            save(true);
+            SYNC.lastSync = new Date().toISOString();
+            SYNC.lastError = '';
+            syncState = 'synced';
+            saveSync();
+            if (isUserTyping()) { pendingRemoteRender = true; updateSyncPillDOM(); }
+            else render();
+            if (!silent) showToast('Pulled latest from Cloud');
+            return;
+          } else if (localTime > remoteTime) {
+            await pushGist(true);
+            if (!silent) showToast('Synced local changes to Cloud');
+            return;
+          }
+        }
+        SYNC.lastSync = new Date().toISOString();
+        SYNC.lastError = '';
+        syncState = 'synced';
+        saveSync();
+        updateSyncPillDOM();
+        if (!silent) { showToast('Already up to date'); if (tab === 'Me') render(); }
+      } catch (err) {
+        SYNC.lastError = err.message;
+        syncState = 'error';
+        saveSync();
+        updateSyncPillDOM();
+        if (!silent) { showToast(err.message); if (tab === 'Me') render(); }
+      }
+    }
+
+    async function connectGist() {
+      const token = ($('#sync-token-inp')?.value || '').trim();
+      const gistId = ($('#sync-gist-inp')?.value || '').trim();
+      if (!token) { showToast('Paste your GitHub token first'); return; }
+      SYNC.token = token;
+      SYNC.gistId = gistId;
+      SYNC.lastError = '';
+      syncState = 'syncing';
+      saveSync();
+      render();
+      try {
+        if (!gistId) {
+          if (!S._updatedAt) S._updatedAt = Date.now();
+          const created = await ghFetch('https://api.github.com/gists', {
+            method: 'POST',
+            body: JSON.stringify({
+              description: 'My 2027 Planner Sync Data',
+              public: false,
+              files: { 'my-2027-planner-data.json': { content: JSON.stringify(S, null, 2) } }
+            })
+          });
+          SYNC.gistId = created.id;
+          SYNC.lastSync = new Date().toISOString();
+          syncState = 'synced';
+          saveSync();
+          showToast('Secret Gist created & synced!');
+          render();
+        } else {
+          await pullGist(false, false);
+          render();
+        }
+      } catch (err) {
+        SYNC.lastError = err.message;
+        syncState = 'error';
+        saveSync();
+        showToast(err.message);
+        render();
+      }
+    }
+
+    window.addEventListener('focus', () => { if (SYNC.token && SYNC.gistId) pullGist(false, true); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && SYNC.token && SYNC.gistId) pullGist(false, true);
+    });
+    window.addEventListener('online', () => { if (SYNC.token && SYNC.gistId) pullGist(false, true); });
+    window.addEventListener('offline', () => { syncState = 'offline'; updateSyncPillDOM(); });
+    document.addEventListener('focusout', () => {
+      if (pendingRemoteRender && !isUserTyping()) { pendingRemoteRender = false; render(); }
+    });
+
+    /* ==========================================================================
+       5. CORE DOMAIN LOGIC (DAYS, EVENTS, HABITS, SYLLABUS, PARSER, POMODORO)
+       ========================================================================== */
+    const day = k => S.days[k] || (S.days[k] = { h: {} });
+    const active = (h, d) => h.d.includes(d.getDay()) && (!h.from || key(d) >= h.from) && (!h.to || key(d) <= h.to);
+    const on = (e, d) => e.every ? e.every.includes(d.getDay()) : e.date === key(d);
+    const events = d => S.ev.map((e, i) => ({ ...e, i })).filter(e => on(e, d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+    function score(k) {
+      const d = S.days[k];
+      if (!d) return 0;
+      const dt = parseKey(k);
+      const p = [];
+      S.habits.forEach(h => active(h, dt) && p.push(d.h?.[h.n] ? 1 : 0));
+      events(dt).forEach(e => p.push(d.h?.['e:' + e.t] ? 1 : 0));
+      p.push(Math.min(1, (d.water || 0) / (S.water || 8)), Math.min(1, (d.pages || 0) / (S.pages || 20)));
+      return p.length ? Math.round(100 * p.reduce((a, b) => a + b, 0) / p.length) : 0;
+    }
+
+    function streak(h) {
+      let n = 0;
+      for (let i = 0; i < 400; i++) {
+        const d = add(now(), -i);
+        if (!active(h, d)) continue;
+        if (S.days[key(d)]?.h?.[h.n]) n++;
+        else if (i) break;
+      }
+      return n;
+    }
+
+    function bestStreak(h) {
+      let best = 0, cur = 0;
+      const keys = Object.keys(S.days).sort();
+      if (!keys.length) return streak(h);
+      const start = parseKey(keys[0]);
+      const end = now();
+      for (let d = new Date(start); d <= end; d = add(d, 1)) {
+        if (!active(h, d)) continue;
+        if (S.days[key(d)]?.h?.[h.n]) { cur++; if (cur > best) best = cur; }
+        else cur = 0;
+      }
+      return Math.max(best, streak(h));
+    }
+
+    function parseNL(t) {
+      let s = t.trim(), time = '', date = '', every = null, m;
+      if (m = s.match(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/i)) {
+        time = String(m[1] % 12 + (m[3].toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0') + ':' + (m[2] || '00');
+        s = s.replace(m[0], '');
+      }
+      const re = /\b(sun|mon|tue|wed|thu|fri|sat)(?:day|sday|nesday|rsday|urday)?\b/gi;
+      const ds = [...s.matchAll(re)].map(x => DN.indexOf(x[1].toLowerCase()));
+      if (/\bevery ?day\b/i.test(s)) { every = [0, 1, 2, 3, 4, 5, 6]; s = s.replace(/\bevery ?day\b/i, ''); }
+      else if (/\bevery\b/i.test(s) && ds.length) { every = ds; s = s.replace(/\bevery\b/i, '').replace(re, ''); }
+      else if (m = s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* (\d{1,2})\b/i)) {
+        const mo = MN.indexOf(m[1].toLowerCase());
+        date = key(new Date(mo === 11 ? now().getFullYear() : 2027, mo, +m[2]));
+        s = s.replace(m[0], '');
+      } else if (m = s.match(/\b(today|tomorrow)\b/i)) {
+        date = key(add(now(), m[1].toLowerCase() === 'today' ? 0 : 1));
+        s = s.replace(m[0], '');
+      } else if (ds.length) {
+        date = key(add(now(), (ds[0] - now().getDay() + 7) % 7));
+        s = s.replace(re, '');
+      } else if (time) {
+        date = key(now());
+      }
+      return { t: s.replace(/\s+/g, ' ').trim() || t, time, date, every };
+    }
+
+    function getSyllabusDays() {
+      const days = [];
+      for (let d = new Date(2026, 11, 19, 12); days.length < 18; d = add(d, 1)) {
+        if (d.getDay() !== 0 && d.getDay() !== 5) days.push(new Date(d));
+      }
+      const G = n => S.goals.findIndex(g => g.n === n + ' chapters');
+      return days.map((d, i) => {
+        const lang = i < 12 ? null : i < 14 ? ['Sanskrit', i - 12] : ['English', i - 14];
+        const plan = lang
+          ? [['10:00–12:00', ...lang]]
+          : i < 10
+            ? SLOTS.map(([t, n, off]) => [t, n, off + i])
+            : [['10:00–12:00', 'Maths', 10 + 2 * (i - 10)], ['13:00–15:00', 'Maths', 11 + 2 * (i - 10)]];
+        const blocks = plan.map(([time, subj, idx]) => {
+          const gi = G(subj);
+          const step = S.goals[gi]?.s[idx];
+          if (!step) return null;
+          const label = lang ? `${subj}, ${subj === 'Sanskrit' ? 'revision day ' : 'study day '}${idx + 1}` : `${subj}, chapter ${idx + 1}`;
+          return { time, subj, gi, idx, label, done: !!step.done };
+        }).filter(Boolean);
+        return { date: d, k: key(d), blocks };
+      });
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.65);
+        });
+      } catch (e) {}
+    }
+
+    function fmtTimer(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function updatePomoDOM() {
+      const el = $('#pomo-clock');
+      if (el) el.textContent = fmtTimer(pomo.left);
+    }
+
+    function startPomo(mins, label) {
+      if (mins) { pomo.total = mins * 60; pomo.left = mins * 60; }
+      if (label) pomo.label = label;
+      clearInterval(pomo.timer);
+      pomo.running = true;
+      pomo.timer = setInterval(() => {
+        pomo.left--;
+        updatePomoDOM();
+        if (pomo.left <= 0) {
+          clearInterval(pomo.timer);
+          pomo.running = false;
+          playChime();
+          showToast('Focus session complete!');
+          render();
+        }
+      }, 1000);
+      render();
+    }
+
+    /* ==========================================================================
+       6. UI HELPERS & TOAST / MODAL
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      $('#toast-root').innerHTML = `<div class="toast">${esc(msg)}</div>`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { $('#toast-root').innerHTML = ''; }, 2600);
+    }
+
+    const btn = (a, v, l, cls = '') => `<button data-a="${a}" data-v="${esc(v)}" class="${cls}">${l}</button>`;
+    const entry = (a, ph, lbl = 'Add') => `<div class="row"><input type="text" id="${a}" data-enter="${a}" class="grow" placeholder="${esc(ph)}" aria-label="${esc(ph)}">${btn(a, '', lbl, 'primary')}</div>`;
+
+    /* ==========================================================================
+       7. VIEWS (8 TABS)
+       ========================================================================== */
+    const views = {
+      /* ---------------- 1. MY PLAN ---------------- */
+      'My plan'() {
+        const tk = key(now());
+        const sylDays = getSyllabusDays();
+        const subNames = ['Maths', 'Economics', 'Commerce', 'Accountancy', 'Sanskrit', 'English'];
+        const subCards = subNames.map(n => {
+          const g = S.goals.find(x => x.n === n + ' chapters');
+          const tot = g?.s.length || 0;
+          const dn = g?.s.filter(x => x.done).length || 0;
+          const pct = tot ? Math.round((dn / tot) * 100) : 0;
+          return `<div style="padding:10px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line)">
+            <div class="between"><strong>${n}</strong><span class="xs mono">${dn}/${tot}</span></div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join('');
+
+        const leftMain = SLOTS.reduce((a, [, n]) => {
+          const g = S.goals.find(x => x.n === n + ' chapters');
+          return a + (g ? g.s.filter(x => !x.done).length : 0);
+        }, 0);
+
+        let sylBody = '';
+        if (sylView === 'today') {
+          const pick = sylDays.find(x => x.k === tk) || sylDays.find(x => x.k > tk) || sylDays[0];
+          sylBody = pick ? `
+            <div class="xs" style="margin-bottom:8px"><strong>${pick.k === tk ? 'Today' : 'Next scheduled day'}:</strong> ${pick.date.toDateString().slice(0, 10)}</div>
+            ${pick.blocks.map(b => `
+              <div class="row">
+                ${btn('step', b.gi + ',' + b.idx, b.done ? '✓' : '', 'check-btn ' + (b.done ? 'on' : ''))}
+                <span class="grow ${b.done ? 'done' : ''}"><span class="xs mono">${b.time}</span> · ${esc(b.label)}</span>
+                ${btn('pomo-launch', '25|' + b.label, '▶ 25m', 'sm ghost')}
+              </div>`).join('')}
+          ` : '<div class="xs">All syllabus days completed!</div>';
+        } else if (sylView === 'schedule') {
+          sylBody = `<div style="max-height:360px;overflow-y:auto;padding-right:4px">` + sylDays.map(d => `
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+              <div class="between" style="margin-bottom:4px">
+                <strong>${d.date.toDateString().slice(0, 10)}</strong>
+                ${d.k === tk ? '<span class="pill accent">Today</span>' : ''}
+              </div>
+              ${d.blocks.map(b => `
+                <div class="row">
+                  ${btn('step', b.gi + ',' + b.idx, b.done ? '✓' : '', 'check-btn ' + (b.done ? 'on' : ''))}
+                  <span class="grow ${b.done ? 'done' : ''}"><span class="xs mono">${b.time}</span> · ${esc(b.label)}</span>
+                </div>`).join('')}
+            </div>`).join('') + `</div>`;
+        } else {
+          sylBody = `<div class="grid-2" style="margin-top:8px">` + subNames.map(n => {
+            const gi = S.goals.findIndex(x => x.n === n + ' chapters');
+            const g = S.goals[gi];
+            if (!g) return '';
+            return `<div style="padding:10px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line)">
+              <div class="between" style="margin-bottom:6px"><strong>${n}</strong><span class="xs">${g.s.filter(x => x.done).length}/${g.s.length}</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px">
+                ${g.s.map((x, j) => btn('step', gi + ',' + j, (j + 1) + (x.done ? '✓' : ''), 'sm ' + (x.done ? 'on' : ''))).join('')}
+              </div>
+            </div>`;
+          }).join('') + `</div>`;
+        }
+
+        // Jan-Sep 2027 Timeline math (273 days: 2027-01-01 to 2027-09-30)
+        const tStart = new Date('2027-01-01T00:00').getTime();
+        const tEnd = new Date('2027-09-30T23:59').getTime();
+        const pctOf = iso => Math.max(0, Math.min(100, ((new Date(iso + 'T12:00').getTime() - tStart) / (tEnd - tStart)) * 100));
+        const todayPct = pctOf(tk);
+        const showTodayLine = tk >= '2027-01-01' && tk <= '2027-09-30';
+
+        return `
+          <!-- Milestones Strip -->
+          <section class="card" style="margin-bottom:14px">
+            <h2>
+              <span>Milestone Countdowns</span>
+              <span class="xs">${tk >= '2027-05-20' && tk <= '2027-05-21' ? '⚠️ Register for the SAT now!' : 'Key 2027 dates'}</span>
+            </h2>
+            <div class="grid-4" style="margin-bottom:10px">
+              ${S.milestones.map((m, i) => {
+                const u = until(m.d);
+                return `<div style="padding:12px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line)">
+                  <div class="between">
+                    <span class="xs mono">${m.d}</span>
+                    ${btn('delms', i, '×', 'icon-btn')}
+                  </div>
+                  <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--a);margin:2px 0">
+                    ${u > 0 ? u + 'd' : u === 0 ? 'Today' : 'Done'}
+                  </div>
+                  <div style="font-size:13px;font-weight:600">${esc(m.n)}</div>
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="row" style="margin-bottom:0">
+              <input type="text" id="ms-name" class="grow" placeholder="Add milestone (e.g. Maths Board Exam)">
+              <input type="date" id="ms-date" value="2027-02-20">
+              ${btn('addms', '', 'Add', 'primary')}
+            </div>
+          </section>
+
+          <!-- Interactive Jan-Sep 2027 Timeline -->
+          <section class="card" style="margin-bottom:14px">
+            <h2><span>2027 Roadmap Timeline (Jan – Sep)</span><span class="xs">Click a phase to jump</span></h2>
+            <div class="timeline-wrap">
+              <div class="timeline-track">
+                <div class="timeline-months">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span>
+                </div>
+                ${showTodayLine ? `<div class="timeline-today" style="left:${todayPct}%"></div>` : ''}
+                ${PHASES.map((p, idx) => {
+                  const left = pctOf(p[2]);
+                  const width = Math.max(8, pctOf(p[3]) - left);
+                  const isNow = tk >= p[2] && tk <= p[3];
+                  return `<div class="timeline-bar-row">
+                    <div class="timeline-seg ${isNow ? 'active' : ''}" data-a="jump-phase" data-v="${idx}" style="left:${left}%;width:${width}%" title="${esc(p[1])} (${p[0]})">
+                      ${esc(p[1])}
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Class 11 Syllabus Command Center -->
+          <section class="card" style="margin-bottom:14px">
+            <h2>
+              <span>Class 11 Syllabus Command Center <span class="pill accent">${leftMain} chapters left</span></span>
+              <div class="seg">
+                ${btn('sylview', 'today', 'Today / Next', sylView === 'today' ? 'on' : '')}
+                ${btn('sylview', 'schedule', '18-Day Schedule', sylView === 'schedule' ? 'on' : '')}
+                ${btn('sylview', 'subject', 'By Subject', sylView === 'subject' ? 'on' : '')}
+              </div>
+            </h2>
+            <div class="xs" style="margin-bottom:10px">Friday and Sunday off. Sleep 23:00–09:00.</div>
+            <div class="grid-4" style="margin-bottom:12px">${subCards}</div>
+            ${sylBody}
+          </section>
+
+          <!-- 5 Phase Cards -->
+          <div class="grid">
+            ${PHASES.map((p, idx) => {
+              const gi = S.goals.findIndex(g => g.n === p[1]);
+              const g = S.goals[gi];
+              if (!g) return '';
+              const dn = g.s.filter(x => x.done).length;
+              const pct = g.s.length ? Math.round((dn / g.s.length) * 100) : 0;
+              const isNow = tk >= p[2] && tk <= p[3];
+              return `<section class="card ${isNow ? 'highlight' : ''}" id="phase-${idx}">
+                <h2>
+                  <span>${esc(p[1])}</span>
+                  <span class="pill ${isNow ? 'accent' : ''}">${isNow ? 'Active' : dn + '/' + g.s.length}</span>
+                </h2>
+                <div class="xs">${esc(p[0])}</div>
+                <div class="bar"><i style="width:${pct}%"></i></div>
+                ${g.s.map((x, j) => `
+                  <div class="row">
+                    ${btn('step', gi + ',' + j, x.done ? '✓' : '', 'check-btn ' + (x.done ? 'on' : ''))}
+                    <span class="grow ${x.done ? 'done' : ''}">${esc(x.t)}</span>
+                  </div>`).join('')}
+              </section>`;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      /* ---------------- 2. TODAY ---------------- */
+      Today() {
+        const dt = parseKey(todayKey);
+        const d = day(todayKey);
+        const p = score(todayKey);
+        const todaysHabits = S.habits.map((h, i) => [h, i]).filter(([h]) => active(h, dt));
+        const sylDay = getSyllabusDays().find(x => x.k === todayKey);
+
+        // 7-day mood/energy sparkline
+        const last7 = Array.from({ length: 7 }, (_, i) => {
+          const k = key(add(dt, i - 6));
+          return { k, mood: S.days[k]?.mood || 0, energy: S.days[k]?.energy || 0 };
+        });
+        const sparkPts = (field) => last7.map((x, i) => `${10 + i * 38},${52 - (x[field] || 0) * 9}`).join(' ');
+
+        const scale = (f, v) => [1, 2, 3, 4, 5].map(n => btn('set', f + ',' + n, n, 'sm ' + (v === n ? 'on' : ''))).join('');
+        const stepper = (k, label, v, step) => `
+          <div class="row">
+            <span class="grow"><strong class="mono">${v}</strong> <span class="xs">${label}</span></span>
+            ${btn('num', k + ',-' + step, '−', 'sm')}
+            ${btn('num', k + ',' + step, '+', 'sm')}
+          </div>`;
+
+        const cardBody = {
+          top: (events(dt).map(e => `
+            <div class="row">
+              ${btn('ev', e.i, d.h?.['e:' + e.t] ? '✓' : '', 'check-btn ' + (d.h?.['e:' + e.t] ? 'on' : ''))}
+              <span class="grow ${d.h?.['e:' + e.t] ? 'done' : ''}">${e.time ? `<span class="xs mono">${e.time}</span> ` : ''}${esc(e.t)}</span>
+              ${btn('delev', e.i, '×', 'icon-btn')}
+            </div>`).join('') || '<div class="xs">No timed events for this day.</div>') + entry('plan', 'Lunch with Sam 1pm'),
+
+          list: (S.list.map((x, i) => `
+            <div class="row">
+              ${btn('list', i, x.done ? '✓' : '', 'check-btn ' + (x.done ? 'on' : ''))}
+              <button class="pdot p${x.p || 0}" data-a="prio" data-v="${i}" title="Cycle priority"></button>
+              <span class="grow ${x.done ? 'done' : ''}">${esc(x.t)}</span>
+              ${btn('dellist', i, '×', 'icon-btn')}
+            </div>`).join('') || '<div class="xs">Your to-do list is clear.</div>') + entry('todo', 'Add a task…'),
+
+          dump: `
+            <textarea id="dumpt" placeholder="One thought per line&#10;dentist tue 4pm&#10;buy notebooks"></textarea>
+            <div class="between" style="margin-top:6px">
+              <span class="xs">Auto-sorts dates into events & rest into to-dos.</span>
+              ${btn('dump', '', 'Sort it', 'primary')}
+            </div>`,
+
+          habits: (todaysHabits.map(([h, i]) => `
+            <div class="row">
+              ${btn('hab', i, d.h?.[h.n] ? '✓' : '', 'check-btn ' + (d.h?.[h.n] ? 'on' : ''))}
+              <span class="grow ${d.h?.[h.n] ? 'done' : ''}">${esc(h.n)}</span>
+              <span class="pill">${streak(h)}🔥</span>
+            </div>`).join('') || '<div class="xs">No habits scheduled for this day.</div>') + entry('newhab', 'New habit'),
+
+          quit: (S.quit.map((q, i) => {
+            const daysCount = Math.max(0, Math.floor((parseKey(todayKey) - parseKey(q.s)) / 864e5));
+            const asking = confirmResetQuit === i;
+            return `<div class="row">
+              <span class="grow">${esc(q.n)}: <strong class="mono">${daysCount}</strong> days</span>
+              ${asking
+                ? `${btn('quit-confirm', i, 'Confirm reset', 'sm danger-btn')}${btn('quit-cancel', '', 'Cancel', 'sm')}`
+                : `${btn('quit-ask', i, 'Reset', 'sm')}${btn('delquit', i, '×', 'icon-btn')}`}
+            </div>`;
+          }).join('') || '<div class="xs">No streaks tracked yet.</div>') + entry('newquit', 'Something you quit today'),
+
+          track: stepper('water', 'of ' + S.water + ' glasses', d.water || 0, 1) +
+            stepper('sleep', 'hours last night', d.sleep || 0, 0.5) +
+            stepper('pages', 'of ' + S.pages + ' pages', d.pages || 0, 5),
+
+          check: `
+            <div class="row"><span class="grow">Mood</span>${scale('mood', d.mood)}</div>
+            <div class="row"><span class="grow">Energy</span>${scale('energy', d.energy)}</div>
+            <div class="row"><span class="grow">Stress</span>${scale('stress', d.stress)}</div>
+            <div class="row"><span class="grow">Day rating</span>${scale('dayr', d.dayr)}</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">
+              <div class="xs" style="margin-bottom:4px">7-day Mood (solid) & Energy (dashed)</div>
+              <svg viewBox="0 0 250 60" width="100%" height="56">
+                <polyline fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${sparkPts('mood')}"/>
+                <polyline fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" points="${sparkPts('energy')}"/>
+              </svg>
+            </div>`,
+
+          line: `<input type="text" style="width:100%" data-day="line" value="${esc(d.line || '')}" placeholder="One memorable line about today…">`
+        };
+
+        return `
+          <!-- Today Hero + Pomodoro -->
+          <div class="grid" style="margin-bottom:14px">
+            <section class="card">
+              <div class="between" style="margin-bottom:10px">
+                <div class="seg">
+                  ${btn('dayshift', -1, '← Prev')}
+                  ${btn('dayshift', 0, 'Today', todayKey === key(now()) ? 'on' : '')}
+                  ${btn('dayshift', 1, 'Next →')}
+                </div>
+                <span class="xs mono">${todayKey}</span>
+              </div>
+              <div class="row" style="gap:14px">
+                <div class="ring" style="--p:${p}"><b>${p}%</b></div>
+                <div class="grow">
+                  <h2 style="margin-bottom:4px">Good to see you${S.name ? ', ' + esc(S.name) : ''}.</h2>
+                  <div class="xs">${dt.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+                  <div class="xs" style="margin-top:4px">${Math.max(0, until('2027-01-01'))} days until 2027</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <h2><span>Focus Timer</span><span class="pill accent">${esc(pomo.label)}</span></h2>
+              <div class="between">
+                <div class="pomo-time mono" id="pomo-clock">${fmtTimer(pomo.left)}</div>
+                <div class="row" style="margin:0">
+                  ${pomo.running ? btn('pomo-pause', '', 'Pause') : btn('pomo-start', '', 'Start', 'primary')}
+                  ${btn('pomo-reset', '', 'Reset')}
+                </div>
+              </div>
+              <div class="row" style="margin-top:10px;margin-bottom:0">
+                ${btn('pomo-preset', 25, '25m', 'sm')}
+                ${btn('pomo-preset', 50, '50m', 'sm')}
+                ${btn('pomo-preset', 15, '15m', 'sm')}
+              </div>
+            </section>
+          </div>
+
+          ${sylDay ? `
+            <section class="card highlight" style="margin-bottom:14px">
+              <h2><span>Today’s Study Blocks</span><span class="xs">Friday & Sunday off</span></h2>
+              ${sylDay.blocks.map(b => `
+                <div class="row">
+                  ${btn('step', b.gi + ',' + b.idx, b.done ? '✓' : '', 'check-btn ' + (b.done ? 'on' : ''))}
+                  <span class="grow ${b.done ? 'done' : ''}"><span class="xs mono">${b.time}</span> · ${esc(b.label)}</span>
+                  ${btn('pomo-launch', '25|' + b.label, '▶ Focus', 'sm ghost')}
+                </div>`).join('')}
+            </section>` : ''}
+
+          <div class="masonry">
+            ${Object.keys(CARDS).filter(k => !S.off.includes(k)).map(k => `
+              <section class="card">
+                <h2>${CARDS[k]}</h2>
+                ${cardBody[k]}
+              </section>`).join('')}
+          </div>
+        `;
+      },
+
+      /* ---------------- 3. WEEK ---------------- */
+      Week() {
+        const s = add(now(), -((now().getDay() + 6) % 7) + wk * 7);
+        const sylMap = Object.fromEntries(getSyllabusDays().map(x => [x.k, x.blocks]));
+        const tk = key(now());
+        return `
+          <div class="between" style="margin-bottom:10px">
+            <div class="seg">
+              ${btn('wk', -1, '← Previous')}
+              ${btn('wk', 0, 'This week', wk === 0 ? 'on' : '')}
+              ${btn('wk', 1, 'Next →')}
+            </div>
+            <span class="xs mono">${key(s)} → ${key(add(s, 6))}</span>
+          </div>
+          <section class="card" style="margin-bottom:14px">
+            ${entry('plan', 'Type naturally: dentist tue 4pm, or gym every mon wed fri 6pm')}
+          </section>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">
+            ${[0, 1, 2, 3, 4, 5, 6].map(i => {
+              const d = add(s, i);
+              const k = key(d);
+              const evs = events(d);
+              const sbs = sylMap[k] || [];
+              return `<section class="card ${k === tk ? 'highlight' : ''}">
+                <h2 style="font-size:14.5px">${d.toDateString().slice(0, 10)}</h2>
+                ${evs.map(e => `
+                  <div class="row">
+                    <span class="grow" style="font-size:13px">${e.time ? `<span class="xs mono">${e.time}</span> ` : ''}${esc(e.t)}</span>
+                    ${btn('delev', e.i, '×', 'icon-btn')}
+                  </div>`).join('')}
+                ${sbs.length ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)">
+                  <div class="xs" style="margin-bottom:3px">Syllabus (${sbs.length})</div>
+                  ${sbs.map(b => `<div class="xs ${b.done ? 'done' : ''}">• ${esc(b.subj)}</div>`).join('')}
+                </div>` : ''}
+                ${!evs.length && !sbs.length ? '<div class="xs">Open</div>' : ''}
+              </section>`;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      /* ---------------- 4. HABITS ---------------- */
+      Habits() {
+        const last7 = Array.from({ length: 7 }, (_, i) => add(now(), i - 6));
+        return `
+          <section class="card" style="margin-bottom:14px">
+            <h2><span>7-Day Habit Matrix</span><span class="xs">Tap any cell to toggle</span></h2>
+            <div class="matrix-wrap">
+              <table class="matrix">
+                <thead>
+                  <tr>
+                    <th>Habit</th>
+                    ${last7.map(d => `<th>${DNL[d.getDay()]}<br><span class="xs">${d.getDate()}</span></th>`).join('')}
+                    <th>Streak</th>
+                    <th>Best</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${S.habits.map((h, hi) => `
+                    <tr>
+                      <td><strong>${esc(h.n)}</strong></td>
+                      ${last7.map(d => {
+                        const k = key(d);
+                        const act = active(h, d);
+                        const done = !!S.days[k]?.h?.[h.n];
+                        return `<td>${act ? btn('habday', hi + ',' + k, done ? '✓' : '', 'check-btn ' + (done ? 'on' : '')) : '<span class="xs">·</span>'}</td>`;
+                      }).join('')}
+                      <td><span class="pill accent">${streak(h)}🔥</span></td>
+                      <td class="xs mono">${bestStreak(h)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Schedule & Manage Habits</h2>
+            ${S.habits.map((h, i) => `
+              <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+                <span class="grow"><strong>${esc(h.n)}</strong>${h.from ? `<br><span class="xs mono">${h.from} → ${h.to || '…'}</span>` : ''}</span>
+                <div style="display:flex;gap:3px;flex-wrap:wrap">
+                  ${DNL.map((n, j) => btn('hd', i + ',' + j, n.slice(0, 2), 'sm ' + (h.d.includes(j) ? 'on' : ''))).join('')}
+                </div>
+                ${btn('delhab', i, '×', 'icon-btn')}
+              </div>`).join('')}
+            ${entry('newhab', 'Add a new habit…')}
+          </section>
+        `;
+      },
+
+      /* ---------------- 5. GOALS ---------------- */
+      Goals() {
+        const w = S.wheel;
+        const pt = (i, r) => [150 + r * Math.sin(i * Math.PI / 4), 130 - r * Math.cos(i * Math.PI / 4)];
+        const lowest = AREAS[w.indexOf(Math.min(...w))];
+        const phaseNames = new Set(PHASES.map(p => p[1]));
+
+        const filteredGoals = S.goals.map((g, i) => ({ g, i })).filter(({ g }) => {
+          if (goalFilter === 'phases') return phaseNames.has(g.n);
+          if (goalFilter === 'syllabus') return g.n.endsWith(' chapters');
+          if (goalFilter === 'custom') return !phaseNames.has(g.n) && !g.n.endsWith(' chapters');
+          return true;
+        });
+
+        return `
+          <div class="grid" style="margin-bottom:14px">
+            <section class="card">
+              <h2>My Word for 2027</h2>
+              <input type="text" data-s="word" style="width:100%;font-family:var(--font-head);font-size:28px;font-weight:800;padding:12px" value="${esc(S.word)}" placeholder="e.g. Discipline, Clarity…">
+              <div class="xs" style="margin-top:8px">Appears in your top header as a daily anchor.</div>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+                <h2>Add a 2027 Goal</h2>
+                ${entry('newgoal', 'New goal title…')}
+              </div>
+            </section>
+
+            <section class="card">
+              <h2><span>Life Wheel</span><span class="pill warn">Focus on: ${lowest}</span></h2>
+              <svg viewBox="0 0 300 260" width="100%" style="max-height:240px" role="img" aria-label="Life wheel">
+                ${[20, 40, 60, 80, 100].map(r => `<polygon points="${AREAS.map((_, i) => pt(i, r)).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`).join('')}
+                ${AREAS.map((_, i) => `<line x1="150" y1="130" x2="${pt(i, 100)[0]}" y2="${pt(i, 100)[1]}" stroke="var(--line)" stroke-width="1"/>`).join('')}
+                <polygon points="${w.map((v, i) => pt(i, v * 10)).join(' ')}" fill="var(--a)" fill-opacity="0.28" stroke="var(--a)" stroke-width="2.5"/>
+                ${AREAS.map((a, i) => `<text x="${pt(i, 117)[0]}" y="${pt(i, 117)[1] + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${a}</text>`).join('')}
+              </svg>
+              <div class="grid-2" style="gap:6px">
+                ${AREAS.map((a, i) => `
+                  <div class="row" style="margin:2px 0">
+                    <span class="xs" style="width:62px">${a} <b>${w[i]}</b></span>
+                    <input type="range" min="1" max="10" value="${w[i]}" data-wheel="${i}" style="flex:1;padding:0">
+                  </div>`).join('')}
+              </div>
+            </section>
+          </div>
+
+          <div class="between" style="margin-bottom:12px">
+            <div class="seg">
+              ${btn('gfilter', 'all', 'All', goalFilter === 'all' ? 'on' : '')}
+              ${btn('gfilter', 'phases', 'Phases', goalFilter === 'phases' ? 'on' : '')}
+              ${btn('gfilter', 'syllabus', 'Syllabus', goalFilter === 'syllabus' ? 'on' : '')}
+              ${btn('gfilter', 'custom', 'Custom', goalFilter === 'custom' ? 'on' : '')}
+            </div>
+            <span class="xs">${filteredGoals.length} goals</span>
+          </div>
+
+          <div class="grid">
+            ${filteredGoals.map(({ g, i }) => {
+              const dn = g.s.filter(x => x.done).length;
+              const pct = g.s.length ? Math.round((dn / g.s.length) * 100) : 0;
+              return `<section class="card">
+                <h2>
+                  <span>${esc(g.n)}</span>
+                  <span style="display:flex;align-items:center;gap:4px">
+                    <span class="xs mono">${dn}/${g.s.length}</span>
+                    ${btn('delgoal', i, '×', 'icon-btn')}
+                  </span>
+                </h2>
+                <div class="bar"><i style="width:${pct}%"></i></div>
+                ${g.s.map((x, j) => `
+                  <div class="row">
+                    ${btn('step', i + ',' + j, x.done ? '✓' : '', 'check-btn ' + (x.done ? 'on' : ''))}
+                    <span class="grow ${x.done ? 'done' : ''}">${esc(x.t)}</span>
+                  </div>`).join('')}
+                ${entry('s' + i, 'Add next step…')}
+              </section>`;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      /* ---------------- 6. YEAR ---------------- */
+      Year() {
+        let cells = '';
+        for (let i = 0; i < new Date(2027, 0, 1).getDay(); i++) cells += '<span></span>';
+        for (let i = 0; i < 365; i++) {
+          const k = key(add(new Date(2027, 0, 1, 12), i));
+          const p = score(k);
+          const style = p ? `background:var(--a);opacity:${(0.25 + p * 0.0075).toFixed(2)}` : '';
+          cells += `<button class="year-cell ${yearSel === k ? 'sel' : ''}" data-a="yearsel" data-v="${k}" title="${k}: ${p}%" style="${style}"></button>`;
+        }
+        const selD = S.days[yearSel] || { h: {} };
+        const selP = score(yearSel);
+        const selHabs = Object.entries(selD.h || {}).filter(([k, v]) => v && !k.startsWith('e:')).map(([k]) => k);
+
+        return `
+          <section class="card" style="margin-bottom:14px">
+            <h2><span>2027 Activity Heatmap</span><span class="xs">Click any day to inspect</span></h2>
+            <div class="year-grid">${cells}</div>
+            <div class="xs">Stronger color indicates a higher daily completion score.</div>
+          </section>
+
+          <section class="card">
+            <h2>
+              <span>Day Inspector: ${yearSel}</span>
+              <span class="pill accent">Score: ${selP}%</span>
+            </h2>
+            <div class="row">
+              <span class="pill">💧 Water: ${selD.water || 0}</span>
+              <span class="pill">😴 Sleep: ${selD.sleep || 0}h</span>
+              <span class="pill">📖 Pages: ${selD.pages || 0}</span>
+              ${selD.mood ? `<span class="pill">Mood: ${selD.mood}/5</span>` : ''}
+              ${selD.energy ? `<span class="pill">Energy: ${selD.energy}/5</span>` : ''}
+            </div>
+            <div style="margin-top:10px">
+              <div class="xs">One line:</div>
+              <div style="margin-top:2px">${selD.line ? esc(selD.line) : '<span class="xs">No journal line recorded.</span>'}</div>
+            </div>
+            <div style="margin-top:10px">
+              <div class="xs">Completed habits:</div>
+              <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">
+                ${selHabs.length ? selHabs.map(h => `<span class="pill ok">✓ ${esc(h)}</span>`).join('') : '<span class="xs">None recorded.</span>'}
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
+      /* ---------------- 7. NOTES ---------------- */
+      Notes() {
+        const filtered = S.notesList.filter(n =>
+          !noteQuery || (n.title + ' ' + n.body).toLowerCase().includes(noteQuery.toLowerCase())
+        );
+        const cur = S.notesList.find(n => n.id === S.activeNoteId) || S.notesList[0];
+        const words = cur && cur.body.trim() ? cur.body.trim().split(/\s+/).length : 0;
+
+        return `
+          <div class="notes-layout">
+            <section class="card">
+              <div class="row" style="margin-top:0">
+                <input type="text" id="note-search" class="grow" value="${esc(noteQuery)}" placeholder="Search notes…">
+                ${btn('newnote', '', '+', 'primary')}
+              </div>
+              <div class="note-list">
+                ${filtered.map(n => `
+                  <button class="note-item ${cur && n.id === cur.id ? 'on' : ''}" data-a="selnote" data-v="${n.id}">
+                    <div style="font-weight:700;font-size:13.5px">${esc(n.title || 'Untitled')}</div>
+                    <div class="xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((n.body || 'Empty note').slice(0, 48))}</div>
+                  </button>`).join('')}
+              </div>
+            </section>
+
+            <section class="card">
+              ${cur ? `
+                <div class="row" style="margin-top:0">
+                  <input type="text" id="note-title" class="grow" style="font-family:var(--font-head);font-size:20px;font-weight:800" value="${esc(cur.title)}" placeholder="Note title…">
+                  ${S.notesList.length > 1 ? btn('delnote', cur.id, 'Delete', 'sm danger-btn') : ''}
+                </div>
+                <textarea id="note-body" style="min-height:48vh;line-height:1.6" placeholder="Write freely…">${esc(cur.body)}</textarea>
+                <div class="between" style="margin-top:8px">
+                  <span class="xs">${words} words</span>
+                  <span class="xs">Auto-saved locally & synced</span>
+                </div>
+              ` : '<div class="xs">Create a note to get started.</div>'}
+            </section>
+          </div>
+        `;
+      },
+
+      /* ---------------- 8. ME ---------------- */
+      Me() {
+        const connected = !!(SYNC.token && SYNC.gistId);
+        const lastSyncStr = SYNC.lastSync ? new Date(SYNC.lastSync).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Never';
+        return `
+          <div class="grid">
+            <!-- GitHub Gist Cloud Sync -->
+            <section class="card ${connected ? '' : 'highlight'}" id="cloud-sync-card" style="grid-column:1 / -1">
+              <h2>
+                <span>Cloud Sync (iPhone ↔ MacBook via GitHub Gist)</span>
+                ${connected ? '<span class="pill ok">Connected</span>' : '<span class="pill">Not connected</span>'}
+              </h2>
+              <div class="sync-banner ${SYNC.lastError ? 'err' : connected ? 'ok' : ''}">
+                ${SYNC.lastError
+                  ? `<strong>Sync error:</strong> ${esc(SYNC.lastError)}`
+                  : connected
+                    ? `<strong>Auto-sync active.</strong> Last synced: <span class="mono">${lastSyncStr}</span>. Your token stays strictly on this device.`
+                    : `Sync automatically between iPhone and MacBook using a private GitHub Gist. Your token is stored only on your device and never uploaded.`}
+              </div>
+
+              ${connected ? `
+                <div class="row" style="margin-bottom:10px">
+                  <div class="grow">
+                    <div class="xs">Gist ID (paste this on your second device):</div>
+                    <div class="mono" style="font-size:13px;font-weight:700;word-break:break-all">${esc(SYNC.gistId)}</div>
+                  </div>
+                  ${btn('copy-gist-id', '', 'Copy Gist ID', 'primary')}
+                </div>
+                <div class="row">
+                  ${btn('sync-now', '', 'Sync Now', 'primary')}
+                  ${btn('sync-pull', '', 'Force Pull (Cloud → Here)')}
+                  ${btn('sync-push', '', 'Force Push (Here → Cloud)')}
+                  ${btn('sync-disconnect', '', 'Disconnect', 'danger-btn')}
+                </div>
+              ` : `
+                <div class="grid-2" style="gap:10px;margin-bottom:10px">
+                  <div>
+                    <div class="xs" style="margin-bottom:4px">GitHub Personal Access Token (classic, <strong>gist</strong> scope only)</div>
+                    <input type="password" id="sync-token-inp" value="${esc(SYNC.token)}" placeholder="ghp_..." style="width:100%">
+                  </div>
+                  <div>
+                    <div class="xs" style="margin-bottom:4px">Gist ID (leave blank on your first device)</div>
+                    <input type="text" id="sync-gist-inp" value="${esc(SYNC.gistId)}" placeholder="Auto-created on first device" style="width:100%">
+                  </div>
+                </div>
+                <div class="between">
+                  <span class="xs">GitHub → Settings → Developer settings → Tokens (classic) → check only <strong>gist</strong>.</span>
+                  ${btn('sync-connect', '', 'Connect & Sync', 'primary')}
+                </div>
+              `}
+            </section>
+
+            <!-- Profile & Targets -->
+            <section class="card">
+              <h2>Profile & Daily Targets</h2>
+              <div class="row"><span class="grow">Your name</span><input type="text" data-s="name" value="${esc(S.name)}" placeholder="Optional"></div>
+              <div class="row"><span class="grow">Daily water target (glasses)</span><input type="number" min="1" data-s="water" value="${S.water}" style="width:84px"></div>
+              <div class="row"><span class="grow">Daily reading target (pages)</span><input type="number" min="1" data-s="pages" value="${S.pages}" style="width:84px"></div>
+            </section>
+
+            <!-- Appearance -->
+            <section class="card">
+              <h2>Appearance & Themes</h2>
+              <div class="swatches">
+                ${THEMES.map(t => `
+                  <button class="swatch ${S.themeId === t.id ? 'on' : ''}" data-a="theme" data-v="${t.id}">
+                    <span class="swatch-dot" style="background:${t.a};border-color:${t.bg}"></span>
+                    <span>${t.name}</span>
+                  </button>`).join('')}
+              </div>
+              <div class="row"><span class="grow">Custom accent color</span><input type="color" data-s="a" value="${S.a}" style="padding:2px;width:48px;height:34px"></div>
+              <div class="row"><span class="grow">Corner roundness (${S.r}px)</span><input type="range" min="0" max="24" data-s="r" value="${S.r}"></div>
+            </section>
+
+            <!-- Today Cards Toggle -->
+            <section class="card">
+              <h2>Visible Cards on Today</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                ${Object.keys(CARDS).map(k => btn('tog', k, CARDS[k], !S.off.includes(k) ? 'on' : '')).join('')}
+              </div>
+            </section>
+
+            <!-- Backup & Restore -->
+            <section class="card">
+              <h2>Backup & Restore</h2>
+              <div class="row" style="margin-bottom:10px">
+                ${btn('export-json', '', 'Download JSON Backup', 'primary')}
+                <label style="cursor:pointer;display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:13.5px;font-weight:600">
+                  Import JSON
+                  <input type="file" id="import-json-file" accept=".json" style="display:none">
+                </label>
+              </div>
+              <div class="xs" style="margin-bottom:4px">Legacy backup code (paste to restore):</div>
+              <textarea id="bk" style="min-height:70px;font-size:12px" class="mono">${esc(JSON.stringify(S))}</textarea>
+              <div class="row" style="margin-bottom:0">${btn('restore', '', 'Restore from code')}</div>
+            </section>
+          </div>
+        `;
+      }
+    };
+
+    /* ==========================================================================
+       8. RENDER & THEME ENGINE
+       ========================================================================== */
+    function applyTheme() {
+      const root = document.documentElement;
+      const th = THEMES.find(t => t.id === S.themeId) || THEMES.find(t => t.m === S.m) || THEMES[0];
+      root.dataset.m = th.m;
+      root.style.setProperty('--bg', th.bg);
+      root.style.setProperty('--bg-elev', th.elev);
+      root.style.setProperty('--bg-sub', th.sub);
+      root.style.setProperty('--ink', th.ink);
+      root.style.setProperty('--mute', th.mute);
+      root.style.setProperty('--line', th.line);
+      root.style.setProperty('--a', S.a || th.a);
+      root.style.setProperty('--a-soft', `color-mix(in srgb, ${S.a || th.a} 13%, transparent)`);
+      root.style.setProperty('--r', (S.r ?? 14) + 'px');
+      root.style.setProperty('--r-sm', Math.max(4, Math.round((S.r ?? 14) * 0.65)) + 'px');
+      const metaTc = $('#meta-theme-color');
+      if (metaTc) metaTc.setAttribute('content', th.bg);
+    }
+
+    function render() {
+      const sy = window.scrollY;
+      applyTheme();
+      const tk = key(now());
+      const activePhase = PHASES.find(p => tk >= p[2] && tk <= p[3]);
+
+      $('#app').innerHTML = `
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="header-row">
+              <div class="brand-block">
+                <h1 class="date-title">${now().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
+                ${S.word ? `<span class="pill accent">2027: ${esc(S.word)}</span>` : ''}
+                ${activePhase ? `<span class="pill">${esc(activePhase[1])}</span>` : ''}
+              </div>
+              <div class="header-actions">
+                ${renderSyncPill()}
+                ${S.trash?.length ? btn('undo', '', '↶ Undo', 'ghost') : ''}
+                ${btn('open-qa', '', '+ Quick Add <span class="xs mono" style="opacity:.75">⌘K</span>', 'primary')}
+              </div>
+            </div>
+            <nav class="nav-tabs" role="tablist">
+              ${Object.keys(views).map(t => `<button class="nav-tab ${t === tab ? 'on' : ''}" data-a="tab" data-v="${t}" role="tab">${t}</button>`).join('')}
+            </nav>
+          </div>
+        </header>
+        <main class="shell">
+          ${views[tab]()}
+        </main>
+      `;
+      window.scrollTo(0, sy);
+    }
+
+    /* ==========================================================================
+       9. QUICK ADD MODAL (Cmd/Ctrl + K)
+       ========================================================================== */
+    function openQuickAdd() {
+      $('#modal-root').innerHTML = `
+        <div class="modal-bg" data-a="close-modal">
+          <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="between" style="margin-bottom:10px">
+              <h2>Quick Add</h2>
+              ${btn('close-modal', '', '×', 'icon-btn')}
+            </div>
+            <input type="text" id="qa-inp" style="width:100%;margin-bottom:10px" placeholder="e.g. SAT mock test sat 9am, or Buy graph paper">
+            <div class="between">
+              <span class="xs">Press Enter to auto-sort into Event or To-Do</span>
+              <div class="row" style="margin:0">
+                ${btn('qa-note', '', 'Save as Note')}
+                ${btn('qa-save', '', 'Add', 'primary')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => $('#qa-inp')?.focus(), 20);
+    }
+
+    function closeModal() { $('#modal-root').innerHTML = ''; }
+
+    /* ==========================================================================
+       10. ACTION DISPATCHER & EVENT LISTENERS
+       ========================================================================== */
+    function act(a, v) {
+      const d = day(todayKey);
+      const [x, y] = String(v).split(',');
+      const val = () => ($('#' + a)?.value || '').trim();
+
+      if (a === 'tab') { tab = v; window.scrollTo(0, 0); }
+      else if (a === 'open-qa') { openQuickAdd(); return; }
+      else if (a === 'close-modal') { closeModal(); return; }
+      else if (a === 'qa-save') {
+        const txt = ($('#qa-inp')?.value || '').trim();
+        if (!txt) return;
+        const p = parseNL(txt);
+        if (p.date || p.every) S.ev.push(p);
+        else S.list.push({ t: p.t, p: 0 });
+        closeModal();
+        showToast(p.date || p.every ? 'Added to calendar' : 'Added to To-Do list');
+      }
+      else if (a === 'qa-note') {
+        const txt = ($('#qa-inp')?.value || '').trim();
+        if (!txt) return;
+        const id = 'note-' + Date.now();
+        S.notesList.unshift({ id, title: txt.slice(0, 36), body: txt, updated: new Date().toISOString() });
+        S.activeNoteId = id;
+        closeModal();
+        tab = 'Notes';
+        showToast('Saved as new note');
+      }
+      else if (a === 'sync-pill') {
+        if (!SYNC.token || !SYNC.gistId || syncState === 'error' || SYNC.lastError) {
+          tab = 'Me'; render();
+          setTimeout(() => $('#cloud-sync-card')?.scrollIntoView({ behavior: 'smooth' }), 40);
+        } else {
+          pullGist(false, false);
+        }
+        return;
+      }
+      else if (a === 'sync-connect') { connectGist(); return; }
+      else if (a === 'sync-now') { pullGist(false, false); return; }
+      else if (a === 'sync-pull') { pullGist(true, false); return; }
+      else if (a === 'sync-push') { pushGist(false); return; }
+      else if (a === 'sync-disconnect') {
+        SYNC = { token: '', gistId: '', lastSync: '', lastError: '' };
+        syncState = 'unconfigured';
+        saveSync();
+        showToast('Cloud Sync disconnected');
+        render();
+        return;
+      }
+      else if (a === 'copy-gist-id') {
+        const tmp = document.createElement('textarea');
+        tmp.value = SYNC.gistId;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('Gist ID copied!');
+        return;
+      }
+      else if (a === 'dayshift') {
+        todayKey = +v === 0 ? key(now()) : key(add(parseKey(todayKey), +v));
+      }
+      else if (a === 'wk') { wk = +v ? wk + +v : 0; }
+      else if (a === 'sylview') { sylView = v; }
+      else if (a === 'gfilter') { goalFilter = v; }
+      else if (a === 'yearsel') { yearSel = v; }
+      else if (a === 'jump-phase') {
+        $('#phase-' + v)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      else if (a === 'addms') {
+        const n = ($('#ms-name')?.value || '').trim();
+        const dt = $('#ms-date')?.value;
+        if (n && dt) S.milestones.push({ n, d: dt });
+      }
+      else if (a === 'delms') { S.milestones.splice(+v, 1); }
+      else if (a === 'plan' && val()) {
+        const p = parseNL(val());
+        if (!p.date && !p.every) p.date = todayKey;
+        S.ev.push(p);
+      }
+      else if (a === 'todo' && val()) { S.list.push({ t: val(), p: 0 }); }
+      else if (a === 'prio') { S.list[+v].p = ((S.list[+v].p || 0) + 1) % 3; }
+      else if (a === 'dump') {
+        const raw = ($('#dumpt')?.value || '').split('\n').filter(l => l.trim());
+        raw.forEach(l => {
+          const p = parseNL(l);
+          if (p.date || p.every) S.ev.push(p);
+          else S.list.push({ t: p.t, p: 0 });
+        });
+        if (raw.length) showToast(`Sorted ${raw.length} items`);
+      }
+      else if (a === 'newhab' && val()) { S.habits.push({ n: val(), d: [0, 1, 2, 3, 4, 5, 6] }); }
+      else if (a === 'newquit' && val()) { S.quit.push({ n: val(), s: todayKey }); }
+      else if (a === 'newgoal' && val()) { S.goals.push({ n: val(), s: [] }); }
+      else if (/^s\d+/.test(a) && val()) { S.goals[+a.slice(1)].s.push({ t: val(), done: false }); }
+      else if (a === 'ev') { d.h['e:' + S.ev[+v].t] = !d.h['e:' + S.ev[+v].t]; }
+      else if (a === 'hab') { const h = S.habits[+v]; d.h[h.n] = !d.h[h.n]; }
+      else if (a === 'habday') {
+        const h = S.habits[+x];
+        const dd = day(y);
+        dd.h[h.n] = !dd.h[h.n];
+      }
+      else if (a === 'list') { S.list[+v].done = !S.list[+v].done; }
+      else if (a === 'step') { S.goals[+x].s[+y].done = !S.goals[+x].s[+y].done; }
+      else if (a === 'hd') {
+        const h = S.habits[+x], j = +y;
+        h.d = h.d.includes(j) ? h.d.filter(n => n !== j) : [...h.d, j];
+      }
+      else if (a === 'num') { d[x] = Math.max(0, Math.round(((d[x] || 0) + +y) * 10) / 10); }
+      else if (a === 'set') { d[x] = +y; }
+      else if (a === 'quit-ask') { confirmResetQuit = +v; render(); return; }
+      else if (a === 'quit-cancel') { confirmResetQuit = null; render(); return; }
+      else if (a === 'quit-confirm') { S.quit[+v].s = todayKey; confirmResetQuit = null; showToast('Streak reset'); }
+      else if (a === 'undo') {
+        const u = S.trash?.pop();
+        if (u) S[u[0]].splice(u[1], 0, u[2]);
+      }
+      else if (a.startsWith('del') && DEL[a]) {
+        S.trash = S.trash || [];
+        S.trash.push([DEL[a], +v, S[DEL[a]][+v]]);
+        S[DEL[a]].splice(+v, 1);
+      }
+      else if (a === 'pomo-start') { startPomo(); return; }
+      else if (a === 'pomo-pause') { clearInterval(pomo.timer); pomo.running = false; render(); return; }
+      else if (a === 'pomo-reset') { clearInterval(pomo.timer); pomo.running = false; pomo.left = pomo.total; render(); return; }
+      else if (a === 'pomo-preset') { clearInterval(pomo.timer); pomo.running = false; pomo.total = +v * 60; pomo.left = +v * 60; render(); return; }
+      else if (a === 'pomo-launch') {
+        const [mins, lbl] = v.split('|');
+        tab = 'Today';
+        startPomo(+mins, lbl);
+        window.scrollTo(0, 0);
+        return;
+      }
+      else if (a === 'newnote') {
+        const id = 'note-' + Date.now();
+        S.notesList.unshift({ id, title: 'New Note', body: '', updated: new Date().toISOString() });
+        S.activeNoteId = id;
+      }
+      else if (a === 'selnote') { S.activeNoteId = v; }
+      else if (a === 'delnote') {
+        S.notesList = S.notesList.filter(n => n.id !== v);
+        S.activeNoteId = S.notesList[0]?.id || null;
+      }
+      else if (a === 'theme') {
+        const th = THEMES.find(t => t.id === v);
+        if (th) { S.themeId = th.id; S.m = th.m; S.a = th.a; }
+      }
+      else if (a === 'tog') {
+        S.off = S.off.includes(v) ? S.off.filter(k => k !== v) : [...S.off, v];
+      }
+      else if (a === 'export-json') {
+        const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `my-2027-planner-${key(now())}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded');
+        return;
+      }
+      else if (a === 'restore') {
+        try {
+          const o = JSON.parse($('#bk').value);
+          if (o && o.habits) { Object.assign(S, o); seedAndMigrate(); showToast('Backup restored!'); }
+          else showToast('Invalid backup code');
+        } catch (e) { showToast('Backup code is incomplete'); return; }
+      }
+
+      save();
+      render();
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]');
+      if (b) act(b.dataset.a, b.dataset.v ?? '');
+    });
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openQuickAdd();
+      } else if (e.key === 'Escape') {
+        closeModal();
+      } else if (e.key === 'Enter' && e.target.id === 'qa-inp') {
+        act('qa-save', '');
+      } else if (e.key === 'Enter' && e.target.dataset.enter) {
+        act(e.target.dataset.enter, '');
+      }
+    });
+
+    document.addEventListener('input', e => {
+      const t = e.target;
+      if (t.id === 'note-search') { noteQuery = t.value; render(); $('#note-search')?.focus(); return; }
+      if (t.id === 'note-title' || t.id === 'note-body') {
+        const cur = S.notesList.find(n => n.id === S.activeNoteId);
+        if (cur) {
+          if (t.id === 'note-title') cur.title = t.value;
+          else cur.body = t.value;
+          cur.updated = new Date().toISOString();
+          S.notes = S.notesList[0]?.body || '';
+          save();
+        }
+        return;
+      }
+      if (t.dataset.day) {
+        day(todayKey)[t.dataset.day] = t.value;
+        save();
+      }
+    });
+
+    document.addEventListener('change', e => {
+      const t = e.target, q = t.dataset;
+      if (t.id === 'import-json-file' && t.files?.[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const o = JSON.parse(reader.result);
+            if (o && o.habits) { Object.assign(S, o); seedAndMigrate(); render(); showToast('JSON imported!'); }
+          } catch (err) { showToast('Invalid JSON file'); }
+        };
+        reader.readAsText(t.files[0]);
+        return;
+      }
+      if (q.s) {
+        S[q.s] = ['r', 'water', 'pages'].includes(q.s) ? Math.max(q.s === 'r' ? 0 : 1, +t.value) : t.value;
+        save();
+        render();
+      } else if (q.wheel !== undefined) {
+        S.wheel[+q.wheel] = +t.value;
+        save();
+        render();
+      }
+    });
+
+    // Initial render & background cloud pull
+    render();
+    if (SYNC.token && SYNC.gistId) pullGist(false, true);
+  </script>
+</body>
+</html>
